@@ -84,7 +84,7 @@ cargo_booking/
 ### 1. Clone the repository
 
 ```bash
-git clone <your-github-repository-url>
+git clone https://github.com/Subhash005/cargo-booking.git
 cd cargo_booking
 ```
 
