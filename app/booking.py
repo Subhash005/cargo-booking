@@ -17,14 +17,36 @@ def process_booking(email_text):
   response = extract_booking(email_text, booking_logger)
   booking_data = response['booking_data']
   error = response['error']
+
   if error is not None:
-    booking_logger.error('Booking extraction failed %s.', error)
-    return error
+    booking_logger.error('Booking extraction failed: %s.', error)
+    #return error
+    return {
+      "status": "extraction_failed",
+      "booking_data": None,
+      "error": error
+    }
+  
   errors = validate_booking(booking_data)
+
   if not errors:
     booking_logger.info('Booking is ready for human review.')
-    return "Booking is ready for human review."
+    return {
+      "status": "success",
+      "booking_data": booking_data,
+      "errors": [],
+      "booking_id": booking_id,
+      "message": "Booking is ready for human review."
+    }
+  
   else:
     booking_logger.warning("Booking validation failed: %s", errors)
     clarification_email = generate_clarification_message(errors)
-    return clarification_email
+    #return clarification_email
+    return {
+      "status": "validation_failed",
+      "booking_data": booking_data,
+      "errors": errors,
+      'booking_id':booking_id,
+      "clarification_email": clarification_email
+    }

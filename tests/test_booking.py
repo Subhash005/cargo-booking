@@ -48,7 +48,7 @@ def test_process_booking(monkeypatch):
     result = process_booking("sample email")
 
     # Verify the result
-    assert result == "Booking is ready for human review."
+    assert result['message'] == "Booking is ready for human review."
 
 #FOR ORIGIN
 #EACH PARAMETER SENDS IT'S OWN BOOKING DATA.
@@ -77,7 +77,7 @@ def test_origin_validation(monkeypatch, origin, expected_error):
     result = process_booking("sample email")
 
     # Verify the result
-    assert expected_error in result
+    assert expected_error in str(result)
 
 #FOR EXTRACTION FAILURE
 def test_extraction_failure(monkeypatch):
@@ -94,10 +94,9 @@ def test_extraction_failure(monkeypatch):
     )
 
     # Call the REAL process_booking function
-    result = process_booking("sample email") #returns error is exists, see booking.py
-
+    result = process_booking("sample email") 
     # Verify the result
-    assert result == 'Authentication Failed'
+    assert result['error'] == 'Authentication Failed'
 
 #FOR WEIGHT
 @pytest.mark.parametrize("weight_kg,expected_error",[(0,"Weight must be greater than 0"),
@@ -125,7 +124,7 @@ def test_weight_validation(monkeypatch,weight_kg, expected_error):
     result = process_booking("sample email")
 
     # Verify the result
-    assert expected_error in result
+    assert expected_error in str(result)
 
 #FOR DESTINATION
 
@@ -153,7 +152,7 @@ def test_destination_validation(monkeypatch, destination, expected_error):
     result = process_booking("sample email")
 
     # Verify the result
-    assert expected_error in result
+    assert expected_error in str(result)
 
 
 #CARGO TEST
@@ -172,7 +171,7 @@ def test_cargo_type_validation(monkeypatch, cargo_type, expected_error):
 
     result = process_booking('sample email')
 
-    assert expected_error in result
+    assert expected_error in str(result)
 
 #DEPATURE DATE TESTS
 
@@ -191,7 +190,7 @@ def test_departure_date_validation(monkeypatch, depature_date, expected_error):
 
     result = process_booking('sample email')
 
-    assert expected_error in result   
+    assert expected_error in str(result)   
 
 #BATTERY TESTS
 @pytest.mark.parametrize("contains_battery,battery_details,expected_error",[(True,{'battery_type': 'lithium-ion', 'quantity': 5},"Booking is ready for human review."),
@@ -207,7 +206,7 @@ def test_battery_validation(monkeypatch, contains_battery, battery_details, expe
 
     result = process_booking('sample email')
 
-    assert expected_error in result 
+    assert expected_error in str(result) 
 
 #BATTERY DETAILS TESTS
 
@@ -228,4 +227,4 @@ def test_battery_detail_validation(monkeypatch, contains_battery, battery_detail
 
     result = process_booking('sample email')
 
-    assert expected_error in result 
+    assert expected_error in str(result) 

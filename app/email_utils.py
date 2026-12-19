@@ -4,6 +4,7 @@ def generate_clarification_message(errors):
   error_messages = ''
   for i, message in enumerate(errors, start=1):
     error_messages += f"{i}. {message}\n"
+    
   customer_email = f'''
   Hello,
 
@@ -15,6 +16,7 @@ def generate_clarification_message(errors):
   Once we receive these details, we can proceed with your booking.
 
   Regards,
+  
   Cargo Booking Team
   '''
   customer_email = textwrap.dedent(customer_email)

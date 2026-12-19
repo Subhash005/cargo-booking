@@ -67,6 +67,10 @@ system_prompt = """
                 set contains_battery to null and battery_details to null.
               - Never assume that electronic equipment contains batteries.
               - Never invent battery information.
+              - If the customer provides contradictory statements about
+                battery presence, set contains_battery to null
+                and battery_details to null. Never choose one statement
+                over another.
              """
 
 def extract_booking(email_text, booking_logger):
@@ -98,7 +102,6 @@ def extract_booking(email_text, booking_logger):
     )
     booking_data = json.loads(response.choices[0].message.content)
     booking_logger.info('Booking extraction successful.')
-    print(response)
     return {'booking_data':booking_data,'error':None}
 
   except AuthenticationError as e: #error code 401, invalid auth code
